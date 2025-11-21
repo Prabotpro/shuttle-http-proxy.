@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feature-Rich Mines</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Feature-Rich Mines</h1>
+      <p class="subtitle">Classic mines with quality-of-life extras</p>
+    </div>
+    <div class="badges">
+      <span class="badge">Hints</span>
+      <span class="badge">Undo</span>
+      <span class="badge">Chording</span>
+      <span class="badge">High scores</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="group">
+      <label for="difficulty">Difficulty</label>
+      <select id="difficulty">
+        <option value="beginner">Beginner (9x9, 10 mines)</option>
+        <option value="intermediate">Intermediate (16x16, 40 mines)</option>
+        <option value="expert">Expert (30x16, 99 mines)</option>
+        <option value="custom">Custom</option>
+      </select>
+    </div>
+    <div class="group inline" id="custom-inputs">
+      <label>Width <input id="width" type="number" min="5" max="30" value="9" /></label>
+      <label>Height <input id="height" type="number" min="5" max="24" value="9" /></label>
+      <label>Mines <input id="mines" type="number" min="5" max="400" value="10" /></label>
+    </div>
+    <div class="group actions">
+      <button id="new-game">New Game</button>
+      <button id="toggle-question">? Mode</button>
+      <button id="hint">Hint</button>
+      <button id="undo">Undo</button>
+    </div>
+    <div class="group stats">
+      <div class="stat"><span>⏱️</span><span id="timer">00:00</span></div>
+      <div class="stat"><span>🚩</span><span id="mines-left">000</span></div>
+      <div class="stat"><span>Best</span><span id="best-time">—</span></div>
+      <div class="stat"><span>Status</span><span id="status">Ready</span></div>
+    </div>
+  </section>
+
+  <main>
+    <div id="board" class="board" tabindex="0" aria-label="Mines board" role="grid"></div>
+    <aside class="panel">
+      <h2>How to play</h2>
+      <ul>
+        <li>Left click to reveal a tile. Right click to flag or question.</li>
+        <li>Use chording: double-click a revealed number to open all nearby tiles when flags match.</li>
+        <li>Hints reveal a guaranteed safe tile. Undo rewinds the last move.</li>
+        <li>Best times are stored per difficulty.</li>
+      </ul>
+      <h3>Session stats</h3>
+      <div class="session-stats">
+        <div>Games played: <span id="games-played">0</span></div>
+        <div>Games won: <span id="games-won">0</span></div>
+        <div>Win rate: <span id="win-rate">0%</span></div>
+        <div>Hints used: <span id="hints-used">0</span></div>
+        <div>Longest streak: <span id="streak">0</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Built for fun with plenty of quality-of-life features.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
